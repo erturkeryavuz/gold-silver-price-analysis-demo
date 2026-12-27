@@ -207,6 +207,8 @@
       const active = btn.dataset.tab === tabName;
       btn.setAttribute("aria-selected", active ? "true" : "false");
       btn.tabIndex = active ? 0 : -1;
+      const bar = btn.parentElement;
+      if (active) bar.scrollLeft = btn.offsetLeft - bar.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2;
     });
     document.querySelectorAll(".view-panel").forEach((p) => {
       p.hidden = p.id !== "panel-" + tabName;
@@ -473,7 +475,6 @@
     const active = presets.find((p) => p.id === STATE.overviewPreset) || presets[0];
     const res = computeExactDecomposition(active.p0, active.p1, active.e0, active.e1);
     const isSilver = active.metal === "silver";
-    const tourActive = Boolean(typeof TUT !== "undefined" && TUT.active);
     const signUsd = res.usdNum > 0 ? "+" : "";
     const signFx = res.fxNum > 0 ? "+" : "";
     const signTot = res.totalNum > 0 ? "+" : "";
@@ -481,15 +482,6 @@
     const el = document.getElementById("panel-overview");
     el.innerHTML =
       '<div class="ov-hero-band" id="ov-hero-band">' +
-      '<div class="ov-intro" id="ov-intro-block">' +
-      '<h2 class="ov-headline">See what really moves <em>gold and silver prices.</em></h2>' +
-      '<p class="ov-lead">Understand gold and silver price movements, separate international metal changes from exchange-rate effects, compare buying and selling costs, and evaluate statistical forecasting methods in one workspace.</p>' +
-      '<div class="ov-actions">' +
-      '<button type="button" class="btn btn-primary" id="btnOvStartTour"' + (tourActive ? " hidden" : "") + ">Start Guided Tour</button>" +
-      '<button type="button" class="btn" id="btnOvExploreStructure">Explore Pricing</button>' +
-      "</div>" +
-      "</div>" +
-
       '<div class="ov-spotlight" id="ov-focal-stage">' +
       '<div class="ov-spot-head">' +
       '<div class="ov-spot-identity">' +
@@ -515,7 +507,6 @@
       "<span>100% synthetic example · TRY per gram</span>" +
       '<button type="button" class="btn btn-sm" id="btnOvOpenDecomp">Open Full Calculator →</button>' +
       "</div></div>" +
-      "</div>" +
 
       '<div class="ov-wf-section">' +
       '<div class="ov-wf-heading">Research Workflows</div>' +
@@ -524,12 +515,8 @@
       '<div class="ov-wf-card"><div><h3>Holdings &amp; Transactions</h3><p>Explore synthetic gold and silver lots, weighted-average cost, and auditable transaction records.</p></div><div class="ov-wf-foot"><button type="button" class="btn btn-sm" data-jump="ledger">Open Holdings</button></div></div>' +
       '<div class="ov-wf-card"><div><h3>Buying &amp; Selling Costs</h3><p>Compare synthetic bid-ask spreads, measure immediate buy-to-sell costs, and test quote-age safeguards.</p></div><div class="ov-wf-foot"><button type="button" class="btn btn-sm" data-jump="spread">Open Cost Lab</button></div></div>' +
       '<div class="ov-wf-card"><div><h3>Forecast Research</h3><p>Test simple baseline and trend models across synthetic sequences to see when forecasts genuinely beat a baseline.</p></div><div class="ov-wf-foot"><button type="button" class="btn btn-sm" data-jump="forecast">Open Forecasts</button></div></div>' +
-      "</div></div>";
+      "</div></div></div>";
 
-    const btnTour = document.getElementById("btnOvStartTour");
-    if (btnTour) btnTour.addEventListener("click", startTutorial);
-    const btnStr = document.getElementById("btnOvExploreStructure");
-    if (btnStr) btnStr.addEventListener("click", () => switchTab("structure"));
     const btnDec = document.getElementById("btnOvOpenDecomp");
     if (btnDec) {
       btnDec.addEventListener("click", () => {
@@ -1161,7 +1148,6 @@
     timerId: null,
     resizeTimerId: null,
     userScrolledAway: false,
-    programmaticScrollUntil: 0,
     savedManualState: null,
     savedScrollY: 0,
     highlightedEl: null,
@@ -1188,7 +1174,8 @@
   function getDockBottom() {
     const dock = document.getElementById("tutorialDock");
     if (!dock || dock.hidden) return 0;
-    return Math.max(0, Math.round(dock.getBoundingClientRect().bottom));
+    // Bottom edge of the card once it sticks to the top of the window
+    return Math.round((parseFloat(getComputedStyle(dock).top) || 0) + dock.offsetHeight);
   }
 
   function isElementFullyInClearViewport(selector) {
@@ -1245,14 +1232,14 @@
 
   function syncTutorialEntryButtons() {
     const btnHeader = document.getElementById("btnWatchTutorial");
-    if (btnHeader) btnHeader.hidden = TUT.active;
-    const btnOverview = document.getElementById("btnOvStartTour");
-    if (btnOverview) btnOverview.hidden = TUT.active;
+    if (btnHeader) btnHeader.setAttribute("aria-expanded", TUT.active ? "true" : "false");
+    document.body.classList.toggle("tutorial-active", TUT.active);
   }
 
   function updateTutorialChrome() {
     const dock = document.getElementById("tutorialDock");
     const badge = document.getElementById("tutStepBadge");
+    const stateBadge = document.getElementById("tutStateBadge");
     const title = document.getElementById("tutStageTitle");
     const phasePills = document.getElementById("tutPhasePills");
     const narration = document.getElementById("tutNarration");
@@ -1261,7 +1248,7 @@
     const btnPrev = document.getElementById("btnTutPrev");
     const btnPlay = document.getElementById("btnTutPlayPause");
     const btnNext = document.getElementById("btnTutNext");
-    const btnRestart = document.getElementById("btnTutRestart");
+    const progress = document.getElementById("tutProgress");
 
     syncTutorialEntryButtons();
     if (!dock) return;
@@ -1270,22 +1257,34 @@
 
     const st = TUTORIAL_STAGES[TUT.stageIndex];
     const ph = currentPhase();
-    badge.textContent = "Step " + (TUT.stageIndex + 1) + " of " + TUTORIAL_STAGES.length;
+    badge.textContent = "Stage " + (TUT.stageIndex + 1) + " / " + TUTORIAL_STAGES.length;
+    stateBadge.textContent = TUT.completed ? "Complete" : (TUT.playing ? "Playing" : "Paused");
+    stateBadge.classList.toggle("is-complete", TUT.completed);
+    stateBadge.classList.toggle("is-paused", !TUT.completed && !TUT.playing);
+    if (progress) {
+      progress.setAttribute("aria-valuemax", String(TUTORIAL_STAGES.length));
+      progress.setAttribute("aria-valuenow", String(TUT.stageIndex + 1));
+    }
     title.textContent = st.title;
     narration.textContent = ph ? ph.narration : "";
-    if (scrollNote) scrollNote.hidden = !TUT.userScrolledAway;
+    if (scrollNote) scrollNote.hidden = TUT.completed || !TUT.userScrolledAway;
 
     if (phasePills) {
       if (TUT.activePhases.length > 1) {
         phasePills.hidden = false;
+        const hadFocus = phasePills.contains(document.activeElement);
         phasePills.innerHTML = TUT.activePhases.map((p, idx) =>
           '<button type="button" class="tut-phase-btn" data-tut-phase="' + idx + '"' +
           (idx === TUT.phaseIndex ? ' aria-current="step"' : "") + ">" +
           esc(p.label || ("View " + (idx + 1))) + "</button>"
         ).join("");
         phasePills.querySelectorAll("[data-tut-phase]").forEach((btn) => {
-          btn.addEventListener("click", () => goToPhase(Number(btn.dataset.tutPhase), true));
+          btn.addEventListener("click", () => {
+            TUT.playing = false;
+            goToPhase(Number(btn.dataset.tutPhase), true);
+          });
         });
+        if (hadFocus) phasePills.querySelector('[aria-current="step"]').focus({ preventScroll: true });
       } else {
         phasePills.hidden = true;
         phasePills.innerHTML = "";
@@ -1293,22 +1292,13 @@
     }
 
     const phaseFrac = TUT.activePhases.length > 0 ? (TUT.phaseIndex + 1) / TUT.activePhases.length : 1;
-    const totalPct = ((TUT.stageIndex + phaseFrac) / TUTORIAL_STAGES.length) * 100;
+    const totalPct = TUT.completed ? 100 : ((TUT.stageIndex + phaseFrac) / TUTORIAL_STAGES.length) * 100;
     if (fill) fill.style.width = Math.min(100, totalPct).toFixed(1) + "%";
 
     btnPrev.disabled = TUT.stageIndex <= 0;
     btnNext.disabled = TUT.stageIndex >= TUTORIAL_STAGES.length - 1;
-    if (TUT.completed) {
-      btnPlay.textContent = "Replay";
-      btnPlay.setAttribute("aria-label", "Replay walkthrough from start");
-    } else if (TUT.playing) {
-      btnPlay.textContent = "Pause";
-      btnPlay.setAttribute("aria-label", "Pause walkthrough");
-    } else {
-      btnPlay.textContent = "Play";
-      btnPlay.setAttribute("aria-label", "Resume walkthrough");
-    }
-    if (btnRestart) btnRestart.textContent = TUT.completed ? "Replay" : "Restart";
+    btnPlay.textContent = TUT.completed ? "Replay" : (TUT.playing ? "Pause" : "Play");
+    btnPlay.setAttribute("aria-pressed", TUT.playing ? "true" : "false");
   }
 
   function scrollTargetIntoView(selector, force, instant) {
@@ -1330,7 +1320,6 @@
 
     if (!alreadyGood) {
       const targetY = Math.max(0, Math.round(window.scrollY + rect.top - desiredTop));
-      TUT.programmaticScrollUntil = Date.now() + 700;
       window.scrollTo({
         top: targetY,
         behavior: (instant || prefersReducedMotion()) ? "auto" : "smooth",
@@ -1381,6 +1370,8 @@
       if (checkSel && !isElementFullyInClearViewport(checkSel)) {
         TUT.activePhases = TUT.activePhases.slice(0, clamped + 1).concat([nextCandidate], TUT.activePhases.slice(clamped + 1));
         updateTutorialChrome();
+        // the extra view button can make the card one line taller
+        scrollTargetIntoView(resolveSelectorForPhase(ph), Boolean(resetScrollOptOut), Boolean(instantScroll));
       }
     }
     if (TUT.playing) scheduleAutoAdvance(token);
@@ -1420,6 +1411,8 @@
     TUT.completed = false;
     TUT.userScrolledAway = false;
     goToStage(0, true);
+    const btnPlay = document.getElementById("btnTutPlayPause");
+    if (btnPlay) btnPlay.focus({ preventScroll: true });
   }
 
   function exitTutorial() {
@@ -1442,10 +1435,22 @@
       restoreState(snap);
       switchTab(STATE.tab);
     }
-    TUT.programmaticScrollUntil = Date.now() + 450;
     window.scrollTo({ top: prevY, behavior: "auto" });
     const launchBtn = document.getElementById("btnWatchTutorial");
     if (launchBtn) launchBtn.focus();
+  }
+
+  function restartTutorial() {
+    TUT.playing = true;
+    TUT.completed = false;
+    goToStage(0, true);
+  }
+
+  // Stepping by hand pauses the walkthrough on the chosen stage
+  function stepTutorial(delta) {
+    if (!TUT.active) return;
+    TUT.playing = false;
+    goToStage(TUT.stageIndex + delta, true);
   }
 
   function setupTutorial() {
@@ -1456,23 +1461,15 @@
     const btnRestart = document.getElementById("btnTutRestart");
     const btnExit = document.getElementById("btnTutExit");
 
-    if (btnLaunch) btnLaunch.addEventListener("click", startTutorial);
-    if (btnPrev) btnPrev.addEventListener("click", () => goToStage(TUT.stageIndex - 1, true));
-    if (btnNext) btnNext.addEventListener("click", () => goToStage(TUT.stageIndex + 1, true));
-    if (btnRestart) {
-      btnRestart.addEventListener("click", () => {
-        TUT.playing = true;
-        TUT.completed = false;
-        goToStage(0, true);
-      });
-    }
+    if (btnLaunch) btnLaunch.addEventListener("click", () => (TUT.active ? restartTutorial() : startTutorial()));
+    if (btnPrev) btnPrev.addEventListener("click", () => stepTutorial(-1));
+    if (btnNext) btnNext.addEventListener("click", () => stepTutorial(1));
+    if (btnRestart) btnRestart.addEventListener("click", restartTutorial);
     if (btnPlay) {
       btnPlay.addEventListener("click", () => {
         if (!TUT.active) return;
         if (TUT.completed) {
-          TUT.playing = true;
-          TUT.completed = false;
-          goToStage(0, true);
+          restartTutorial();
           return;
         }
         TUT.playing = !TUT.playing;
@@ -1491,9 +1488,26 @@
       }
     });
 
+    // Only a scroll the visitor makes stops the automatic one. Slow smooth scrolling
+    // and changes of section height also fire scroll events, but they do not count.
+    let scrollInputAt = 0;
+    const noteScrollInput = () => { scrollInputAt = Date.now(); };
+    document.addEventListener("click", () => { scrollInputAt = 0; }, true); // a chosen control scrolls by itself
+    window.addEventListener("wheel", noteScrollInput, { passive: true });
+    window.addEventListener("touchmove", noteScrollInput, { passive: true });
+    window.addEventListener("pointerdown", (ev) => {
+      if (ev.target === document.documentElement) noteScrollInput(); // scrollbar
+    });
+    window.addEventListener("keydown", (ev) => {
+      const onControl = (sel) => ev.target instanceof Element && ev.target.closest(sel);
+      if (ev.key === "PageUp" || ev.key === "PageDown") noteScrollInput();
+      else if (ev.key === " " && !onControl("button, a, input, select, summary")) noteScrollInput();
+      else if (["ArrowUp", "ArrowDown", "Home", "End"].includes(ev.key) && !onControl("[role=tab], input, select")) noteScrollInput();
+    });
+
     window.addEventListener("scroll", () => {
       if (!TUT.active) return;
-      if (Date.now() < TUT.programmaticScrollUntil) return;
+      if (Date.now() - scrollInputAt > 600) return;
       if (!TUT.userScrolledAway) {
         TUT.userScrolledAway = true;
         updateTutorialChrome();
@@ -1506,7 +1520,6 @@
       }
       if (!TUT.active) return;
       if (TUT.resizeTimerId !== null) clearTimeout(TUT.resizeTimerId);
-      TUT.programmaticScrollUntil = Date.now() + 800;
       TUT.resizeTimerId = setTimeout(() => {
         TUT.resizeTimerId = null;
         if (!TUT.active) return;

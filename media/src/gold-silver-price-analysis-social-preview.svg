@@ -38,9 +38,14 @@
   <rect x="22" y="22" width="1236" height="596" rx="20" fill="none" stroke="#232934" stroke-width="1.2" />
 
   <!-- Left Bold Product Identity (Thumbnail-Optimized at 320x160) -->
-  <text x="74" y="214" fill="#F4F0E8" font-family="Gelasio, serif"
-        font-size="66" font-weight="700" letter-spacing="-0.8">Gold and Silver</text>
-  <text x="74" y="288" fill="#D4AF63" font-family="Gelasio, serif"
+  <!-- Icon and category label, as on the page -->
+  <g transform="translate(74,102) scale(0.6875)"><rect x="2" y="2" width="60" height="60" rx="14" fill="#171A20" stroke="#B49A78" stroke-width="2.5"/><rect x="13" y="34" width="10" height="17" rx="2.5" fill="#D4AF63"/><rect x="27" y="25" width="10" height="26" rx="2.5" fill="#B9C6D6"/><rect x="41" y="14" width="10" height="37" rx="2.5" fill="#D4AF63"/></g>
+  <line x1="130" y1="124" x2="154" y2="124" stroke="#B49A78" stroke-width="1.5" />
+  <text x="166" y="128.5" fill="#B49A78" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" letter-spacing="2">PRECIOUS METALS &amp; CURRENCY</text>
+
+  <text x="74" y="214" fill="#F4F0E8" font-family="Inter, sans-serif"
+        font-size="66" font-weight="700" letter-spacing="-2">Gold and Silver</text>
+  <text x="74" y="288" fill="#C9B08C" font-family="Gelasio, serif"
         font-size="66" font-style="italic" font-weight="400" letter-spacing="-0.6">Price Analysis</text>
   <rect x="76" y="332" width="58" height="3" rx="1.5" fill="#D4AF63" />
 
@@ -69,7 +74,7 @@
   <text x="958" y="109" fill="#7F8898" font-family="Inter, sans-serif"
         font-size="15" font-weight="500">Forecasts</text>
 
-  <text x="680" y="186" fill="#F4F0E8" font-family="Gelasio, serif"
+  <text x="680" y="186" fill="#F4F0E8" font-family="Inter, sans-serif"
         font-size="25" font-weight="700">Price Driver Breakdown</text>
   <text x="1164" y="184" text-anchor="end" fill="#D4AF63" font-family="'JetBrains Mono', monospace"
         font-size="16" font-weight="700">Au <tspan fill="#5E6776">·</tspan> <tspan fill="#B9C6D6">Ag</tspan></text>

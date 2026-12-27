@@ -40,9 +40,14 @@
   <rect x="28" y="28" width="1544" height="844" rx="22" fill="none" stroke="#222731" stroke-width="1" />
 
   <!-- Left Primary Product Identity -->
-  <text x="90" y="246" fill="#F4F0E8" font-family="Gelasio, serif"
-        font-size="66" font-weight="700" letter-spacing="-0.8">Gold and Silver</text>
-  <text x="90" y="320" fill="#D4AF63" font-family="Gelasio, serif"
+  <!-- Icon and category label, as on the page -->
+  <g transform="translate(90,132) scale(0.6875)"><rect x="2" y="2" width="60" height="60" rx="14" fill="#171A20" stroke="#B49A78" stroke-width="2.5"/><rect x="13" y="34" width="10" height="17" rx="2.5" fill="#D4AF63"/><rect x="27" y="25" width="10" height="26" rx="2.5" fill="#B9C6D6"/><rect x="41" y="14" width="10" height="37" rx="2.5" fill="#D4AF63"/></g>
+  <line x1="146" y1="154" x2="170" y2="154" stroke="#B49A78" stroke-width="1.5" />
+  <text x="182" y="158.5" fill="#B49A78" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" letter-spacing="2">PRECIOUS METALS &amp; CURRENCY RESEARCH</text>
+
+  <text x="90" y="246" fill="#F4F0E8" font-family="Inter, sans-serif"
+        font-size="66" font-weight="700" letter-spacing="-2">Gold and Silver</text>
+  <text x="90" y="320" fill="#C9B08C" font-family="Gelasio, serif"
         font-size="66" font-style="italic" font-weight="400" letter-spacing="-0.6">Price Analysis</text>
   <rect x="92" y="362" width="56" height="2.5" rx="1.25" fill="#D4AF63" />
 
@@ -88,7 +93,7 @@
         font-size="14.5" font-weight="500">Forecasts</text>
 
   <!-- Visualization Header & Gold/Silver Switcher -->
-  <text x="726" y="222" fill="#F4F0E8" font-family="Gelasio, serif"
+  <text x="726" y="222" fill="#F4F0E8" font-family="Inter, sans-serif"
         font-size="25.5" font-weight="700">Price Driver Breakdown</text>
 
   <rect x="1264" y="198" width="92" height="32" rx="8" fill="#2A241A" stroke="#D4AF63" stroke-width="1.2" />

@@ -26,80 +26,107 @@
 <body>
   <a class="skip-link" href="#main-workspace">Skip to main content</a>
 
-  <div class="context-ribbon" role="note" aria-label="Preview scope and synthetic data notice">
-    <div class="context-ribbon-inner">
-      <div class="ribbon-left">
-        <span class="ribbon-dot" aria-hidden="true"></span>
-        <span>100% synthetic educational data · Offline preview · Research only, not investment advice</span>
-      </div>
-      <div class="ribbon-links">
-        <a href="notices.html">Synthetic Data Notices</a>
-      </div>
-    </div>
-  </div>
-
   <header class="site-header">
-    <div class="header-inner">
-      <div class="brand-row">
-        <div class="brand-lockup">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="https://erturkeryavuz.netlify.app/" target="_blank" rel="noopener noreferrer">&larr; Back to Portfolio</a>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="brand">
           <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="38" height="38" rx="8" fill="#1C1E22" stroke="#B49A78" stroke-width="1.4" />
-            <rect x="8" y="21" width="5" height="10" rx="1.5" fill="#D4AF63" />
-            <rect x="15.5" y="15" width="5" height="16" rx="1.5" fill="#B9C6D6" />
-            <rect x="23" y="10" width="5" height="21" rx="1.5" fill="#D4AF63" fill-opacity="0.88" />
-            <path d="M9 17.5 L18 12.5 L29.5 11" stroke="#F1EDE5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="29.5" cy="11" r="2.3" fill="#D4AF63" />
-          </svg>
+              <rect x="1" y="1" width="38" height="38" rx="8" fill="#1C1E22" stroke="#B49A78" stroke-opacity="0.45" stroke-width="1.4" />
+              <rect x="8" y="21" width="5" height="10" rx="1.5" fill="#D4AF63" />
+              <rect x="15.5" y="15" width="5" height="16" rx="1.5" fill="#B9C6D6" />
+              <rect x="23" y="10" width="5" height="21" rx="1.5" fill="#D4AF63" fill-opacity="0.88" />
+              <path d="M9 17.5 L18 12.5 L29.5 11" stroke="#F1EDE5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="29.5" cy="11" r="2.3" fill="#D4AF63" />
+            </svg>
           <div>
-            <h1 class="brand-title">Gold and Silver Price Analysis</h1>
-            <p class="brand-sub">Market research workspace — price drivers, buying costs, holdings, and forecasting</p>
+            <div class="brand-title-row"><span class="brand-name">Gold and Silver Price Analysis</span></div>
+            <p class="brand-sub">Price Drivers, Costs &amp; Forecast Research</p>
           </div>
         </div>
-        <div class="header-actions">
-          <button type="button" class="btn btn-primary" id="btnWatchTutorial">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4L13 8 4 2.8z" /></svg>
-            <span>Watch Tutorial</span>
-          </button>
-        </div>
       </div>
-
-      <nav class="nav-tabs" role="tablist" aria-label="Research workspaces" id="workspace-tablist">
-        <button type="button" class="nav-tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">Overview</button>
-        <button type="button" class="nav-tab" role="tab" id="tab-structure" aria-controls="panel-structure" aria-selected="false" tabindex="-1" data-tab="structure">Market Structure</button>
-        <button type="button" class="nav-tab" role="tab" id="tab-decomp" aria-controls="panel-decomp" aria-selected="false" tabindex="-1" data-tab="decomp">Currency Drivers</button>
-        <button type="button" class="nav-tab" role="tab" id="tab-ledger" aria-controls="panel-ledger" aria-selected="false" tabindex="-1" data-tab="ledger">Portfolio Ledger</button>
-        <button type="button" class="nav-tab" role="tab" id="tab-spread" aria-controls="panel-spread" aria-selected="false" tabindex="-1" data-tab="spread">Spread &amp; Freshness</button>
-        <button type="button" class="nav-tab" role="tab" id="tab-forecast" aria-controls="panel-forecast" aria-selected="false" tabindex="-1" data-tab="forecast">Forecast Evaluation</button>
-        <button type="button" class="nav-tab" role="tab" id="tab-arch" aria-controls="panel-arch" aria-selected="false" tabindex="-1" data-tab="arch">Architecture</button>
-      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-tutorial" id="btnWatchTutorial" aria-controls="tutorialDock" aria-expanded="false">&#9654; Watch Tutorial</button>
+        <a class="top-link" href="notices.html">Notices</a>
+        <a class="top-link-outline" href="https://github.com/erturkeryavuz/gold-silver-price-analysis-demo" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </div>
     </div>
   </header>
 
-  <aside id="tutorialDock" class="tutorial-dock" role="region" aria-label="Guided workspace walkthrough" hidden>
-    <div class="tutorial-dock-inner">
-      <div class="tutorial-copy">
-        <div class="tutorial-meta-row">
-          <span class="tutorial-step-badge" id="tutStepBadge">Step 1 of 6</span>
-          <strong class="tutorial-stage-title" id="tutStageTitle"></strong>
-          <div class="tut-phase-pills" id="tutPhasePills" role="group" aria-label="Step views" hidden></div>
-          <span class="tutorial-scroll-note" id="tutScrollNote" hidden>Paused auto-scroll · use Next or Prev to continue</span>
+  <section class="hero-strip" aria-labelledby="heroHeading">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">Precious Metals &amp; Currency Research</p>
+        <h1 id="heroHeading" class="hero-title">Gold and Silver <em>Price Analysis</em></h1>
+        <p class="hero-desc">See what really moves gold and silver prices. Separate international metal changes from exchange-rate effects, compare buying and selling costs, and evaluate statistical forecasting methods in one workspace.</p>
+      </div>
+      <aside class="hero-meta" aria-label="Project summary">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Stack</span>
+          <span class="hero-meta-value">Python &middot; SQLite &middot; Vanilla JS</span>
         </div>
-        <p class="tutorial-narration" id="tutNarration" aria-live="polite"></p>
-      </div>
-      <div class="tutorial-controls" role="group" aria-label="Tutorial playback controls">
-        <button type="button" class="btn btn-sm" id="btnTutPrev" aria-label="Previous step">Prev</button>
-        <button type="button" class="btn btn-sm btn-primary" id="btnTutPlayPause" aria-label="Pause walkthrough">Pause</button>
-        <button type="button" class="btn btn-sm" id="btnTutNext" aria-label="Next step">Next</button>
-        <button type="button" class="btn btn-sm" id="btnTutRestart" aria-label="Restart walkthrough">Restart</button>
-        <button type="button" class="btn btn-sm btn-ghost" id="btnTutExit" aria-label="Exit tutorial and restore session">Exit</button>
-      </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Features</span>
+          <span class="hero-meta-value">Price Drivers &middot; Cost Lab &middot; Forecast Tests</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Preview</span>
+          <span class="hero-meta-value">100% Synthetic Data &middot; No Live Feeds</span>
+        </div>
+      </aside>
     </div>
-    <div class="tutorial-progress-track" aria-hidden="true">
-      <div class="tutorial-progress-fill" id="tutProgressFill"></div>
-    </div>
-  </aside>
+  </section>
 
-  <main id="main-workspace" class="main-container">
+  <div class="provenance-bar" role="note" aria-label="Preview scope and synthetic data notice">
+    <div class="container provenance-inner">
+      <div class="provenance-badges">
+        <span class="scope-pill">100% synthetic data</span>
+        <span>Educational data &middot; Offline preview</span>
+      </div>
+      <div class="provenance-disclaimer">Research only &middot; <strong>Not investment advice</strong></div>
+    </div>
+  </div>
+
+  <div class="container workspace-nav-wrap">
+    <nav class="nav-tabs" role="tablist" aria-label="Research workspaces" id="workspace-tablist">
+      <span class="nav-label">Workspace</span>
+      <button type="button" class="nav-tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">1. Overview</button>
+      <button type="button" class="nav-tab" role="tab" id="tab-structure" aria-controls="panel-structure" aria-selected="false" tabindex="-1" data-tab="structure">2. Market Structure</button>
+      <button type="button" class="nav-tab" role="tab" id="tab-decomp" aria-controls="panel-decomp" aria-selected="false" tabindex="-1" data-tab="decomp">3. Currency Drivers</button>
+      <button type="button" class="nav-tab" role="tab" id="tab-ledger" aria-controls="panel-ledger" aria-selected="false" tabindex="-1" data-tab="ledger">4. Portfolio Ledger</button>
+      <button type="button" class="nav-tab" role="tab" id="tab-spread" aria-controls="panel-spread" aria-selected="false" tabindex="-1" data-tab="spread">5. Spread &amp; Freshness</button>
+      <button type="button" class="nav-tab" role="tab" id="tab-forecast" aria-controls="panel-forecast" aria-selected="false" tabindex="-1" data-tab="forecast">6. Forecast Evaluation</button>
+      <button type="button" class="nav-tab" role="tab" id="tab-arch" aria-controls="panel-arch" aria-selected="false" tabindex="-1" data-tab="arch">7. Architecture</button>
+    </nav>
+  </div>
+
+  <main id="main-workspace" class="container main-workspace">
+    <section id="tutorialDock" class="tutorial-dock" aria-label="Guided tutorial controls" hidden>
+      <div class="tutorial-dock-top">
+        <div class="tutorial-meta">
+          <span class="tutorial-step-badge" id="tutStepBadge">Stage 1 / 6</span>
+          <span class="tutorial-state-badge" id="tutStateBadge">Playing</span>
+          <h2 class="tutorial-stage-title" id="tutStageTitle"></h2>
+        </div>
+        <div class="tutorial-controls" role="group" aria-label="Tutorial playback controls">
+          <button type="button" class="tut-btn tut-btn-ghost" id="btnTutPrev">&larr; Previous</button>
+          <button type="button" class="tut-btn tut-btn-primary" id="btnTutPlayPause" aria-pressed="true">Pause</button>
+          <button type="button" class="tut-btn tut-btn-ghost" id="btnTutNext">Next &rarr;</button>
+          <button type="button" class="tut-btn tut-btn-ghost" id="btnTutRestart">Restart</button>
+          <button type="button" class="tut-btn tut-btn-outline" id="btnTutExit">Exit / Explore Manually</button>
+        </div>
+      </div>
+      <div class="tutorial-progress-track" role="progressbar" id="tutProgress" aria-label="Tutorial progress" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+        <div class="tutorial-progress-fill" id="tutProgressFill"></div>
+      </div>
+      <div class="tutorial-body">
+        <p class="tutorial-narration" id="tutNarration" aria-live="polite"></p>
+        <div class="tut-phase-pills" id="tutPhasePills" role="group" aria-label="Views in this stage" hidden></div>
+        <span class="tutorial-scroll-note" id="tutScrollNote" hidden>Paused auto-scroll · use Next or Previous to continue</span>
+      </div>
+    </section>
+
     <section id="panel-overview" class="view-panel" role="tabpanel" aria-labelledby="tab-overview"></section>
     <section id="panel-structure" class="view-panel" role="tabpanel" aria-labelledby="tab-structure" hidden></section>
     <section id="panel-decomp" class="view-panel" role="tabpanel" aria-labelledby="tab-decomp" hidden></section>
@@ -110,20 +137,22 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <strong>Gold and Silver Price Analysis</strong> · Independent software engineering project by Ertürk Eryavuz · Development complete · 100% synthetic educational preview · Zero real accounts or live feeds · Not investment advice.
-      </div>
+    <div class="container footer-inner">
       <div class="footer-links">
+        <a href="https://erturkeryavuz.netlify.app/" target="_blank" rel="noopener noreferrer">&larr; Back to Portfolio</a>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
         <a href="notices.html">Synthetic Data Notices</a>
-        <span aria-hidden="true">·</span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
         <a href="THIRD-PARTY-NOTICES.md">Notices (Markdown)</a>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://github.com/erturkeryavuz/gold-silver-price-analysis-demo" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
       </div>
+      <div class="footer-meta"><strong>Gold and Silver Price Analysis</strong> &middot; Portfolio Project by Ert&uuml;rk Eryavuz &middot; Development complete &middot; 100% synthetic educational preview &middot; Zero real accounts or live feeds &middot; Not investment advice.</div>
     </div>
   </footer>
 
   <noscript>
-    <div class="main-container">
+    <div class="container main-workspace">
       <div class="notice notice-gold">
         <strong>JavaScript Required:</strong> Enable JavaScript to run the synthetic currency decomposition calculator, 6-tier market structure comparison, fixed-point ledger, quote-freshness gate, and walk-forward forecast evaluator locally in your browser.
       </div>
